@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharpness of the dimension condition for sums of invariant circle sets},pdfauthor={Jacob Branch}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dH}{\dim_{\mathrm H}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharpness of the dimension condition\\[3pt]
+for sums of invariant circle sets\par}
+\vspace{9pt}
+{\large Jacob Branch\par}
+\vspace{3pt}
+{\small Research preprint \enspace$\cdot$\enspace 2 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Lindenstrauss, Meiri and Peres gave a series condition on the dimensions of invariant circle sets that forces the dimensions of their successive sums to tend to one. They asked whether the condition is sharp. We give an affirmative answer. For every sequence on the convergent side, we construct sets of exactly the prescribed dimensions whose finite sums all have dimension at most \(1-\eta\) for one \(\eta>0\). The construction keeps the digits of the small summands sparse on each residue class that the large summands can select.
+\end{abstract}
+
+\section{The question}
+Fix an integer \(p\ge2\). Work on the circle \(\T=\mathbb R/\mathbb Z\), with addition modulo one. A set \(S\) is \(p\)-invariant if multiplication by \(p\) maps \(S\) onto itself. Write \(\dH\) for Hausdorff dimension, use natural logarithms, and put
+\[
+  W(d)=\sum_{i=1}^{\infty}\frac{d_i}{|\log d_i|},\qquad 0<d_i<1 .
+\]
+If \(W(d)=\infty\), every sequence of closed \(p\)-invariant sets \(S_i\) with \(\dH S_i=d_i\) satisfies \(\dH(S_1+\cdots+S_n)\to1\) by Corollary~1.2 of~\cite{lmp}. In Example~10.3 the authors construct sets for which the limit is below one when \(W(d)<c(p)\), for a sufficiently small constant \(c(p)>0\). Question~4 in their \S10 asks whether finiteness of \(W(d)\) suffices.
+
+\begin{theorem}\label{thm:main}
+If \(W(d)<\infty\), there are compact \(p\)-invariant sets \(S_i\subset\T\) containing zero, with \(\dH S_i=d_i\) for every \(i\), and a number \(\eta>0\) such that
+\[
+  \dH(S_1+\cdots+S_n)\le 1-\eta \qquad (n\ge1).
+\]
+In particular, the dimensions of these partial sums converge to a limit below one.
+\end{theorem}
+
+\paragraph{A sequence outside the smallness regime.}
+Take \(d_1=1-\varepsilon\), with \(0<\varepsilon<1\), and \(d_i=1/(i\log i)\) for \(i\ge2\). The sum of the dimensions diverges. Yet the \(i\)-th term of \(W(d)\) is asymptotic to \(1/[i(\log i)^2]\), so \(W(d)\) is finite. Its first term can be made arbitrarily large. The theorem still gives one gap for every partial sum. The gap can depend on the sequence, as it must when \(d_1\) is close to one.
+
+\paragraph{The idea of the proof.}
+Convergence makes the tail of the series small. The first \(N\) sets still participate in every later sum. We give these sets repeating blocks of zeros that align on an arithmetic progression. Which progression works depends on the chosen points. Each remaining set therefore restricts its digits along every candidate progression.
+
+\newpage
+\section{Realizing each dimension exactly}
+We first record how to prescribe the dimension without losing a restriction on the allowed digit blocks. A word of length \(a\) is a list of \(a\) digits in \(\{0,\ldots,p-1\}\). A two-sided digit string gives a circle point by reading its positive-index digits after the radix point.
+
+\begin{lemma}\label{lem:exact}
+Let \(\mathcal A\) consist of \(B\ge2\) words of length \(a\), including the zero word. For every \(0<d\le\log B/(a\log p)\) there is a compact \(p\)-invariant set of dimension \(d\) containing zero. Each point has an expansion obtained from a two-sided concatenation of words of \(\mathcal A\), with some starting position in a block.
+\end{lemma}
+
+\begin{proof}
+Set \(\theta=da\log p/\log B\). For \(u\in[0,1)\), declare block \(j\in\mathbb Z\) active when
+\[
+  \lfloor(j+1)\theta+u\rfloor-\lfloor j\theta+u\rfloor=1 .
+\]
+At an active block choose any word of \(\mathcal A\). At every other block use the zero word. Include all \(u\), all \(a\) starting positions, and all limits of the resulting strings. This is a compact, shift-invariant family. A block shift sends \(u\) to \(u+\theta\bmod1\), and the shift is invertible on the two-sided family. Reading the digits modulo one gives a compact set mapped onto itself by multiplication by \(p\). It contains zero. Limits still satisfy the block restriction because there are finitely many starting positions and \(\mathcal A\) is finite.
+
+Over \(m\) consecutive blocks, the floor differences telescope. Thus the number of active blocks differs from \(m\theta\) by at most one. At a fixed alignment there are \(O(m+1)\) possible patterns of active blocks because the relevant \(m+1\) floors change only at their discontinuities as \(u\) moves around the circle. The same bound includes their one-sided limits. A length-\(ma\) prefix meets at most two incomplete blocks. The number of such digit prefixes is therefore \(O_{a,B}((m+1)B^{m\theta})\). Each prefix covers an interval of length \(p^{-ma}\), giving \(\dH\le d\).
+
+For the reverse inequality, fix one phase and start at a block boundary. Choose independent uniform words at the active blocks. Each aligned prefix of length \(ma\) has mass at most \(B^{1-m\theta}\). An arc of length \(p^{-ma}\) meets at most three closed grid intervals of that length, allowing for the circle endpoint. The resulting measure gives every such arc mass at most \(3B(p^{-ma})^d\). Consecutive grid scales have fixed ratio \(p^a\), so the mass of any sufficiently short arc of length \(r\) is at most \(C r^d\). Summing over any cover gives \(\dH\ge d\).
+\end{proof}
+
+\paragraph{Choosing the cut.}
+Since \(W(d)<\infty\), we have \(d_i\to0\). For sufficiently large \(i\), set
+\[
+  m_i=\left\lfloor\frac{\log(1/d_i)}{2d_i\log p}\right\rfloor .
+\]
+Eventually \(m_i\ge2\) and \(1/m_i\le4d_i\log p/\log(1/d_i)\). Also \(m_i+1\ge d_i^{-1/2}\) eventually, so that
+\[
+ d_i m_i\log p\le\tfrac12\log(1/d_i)\le\log(m_i+1).
+\]
+Fix \(N\ge1\) so these bounds hold for \(i>N\) and \(\sum_{i>N}1/m_i < (p-1)/(32p)\).
+
+\newpage
+\section{A common residue class for the sums}
+\paragraph{The first \(N\) sets.}
+Choose \(H\ge1\) with \(Np^{-H}<1/(32p)\). For \(i\le N\) choose distinct primes \(a_i>H\) so large that \(1-H/a_i>d_i\). Allow every word of length \(a_i\) whose first \(H\) digits are zero. There are \(p^{a_i-H}\) choices. Lemma~\ref{lem:exact} gives a set \(S_i\) of dimension \(d_i\).
+
+Given one point from each of these sets, choose the expansion supplied by the lemma. In the \(i\)-th expansion a run of \(H\) zeros begins immediately after each time in a certain residue class modulo \(a_i\). The class depends on the chosen expansion. Put \(T=\prod_{i\le N}a_i\). By the Chinese remainder theorem there is an \(r\in\{0,\ldots,T-1\}\) such that these zero runs all begin immediately after each time \(r+jT\), for \(j\ge0\).
+
+\paragraph{All subsequent sets.}
+A sequence can be sparse overall and fill every position in one residue class. To control whichever \(r\) the first \(N\) inputs select, we impose sparsity separately in every class. For \(i>N\), use blocks of length \(Tm_i\). Split each block into \(T\) rows by position modulo \(T\). In each row allow either all zeros or one digit equal to one. The following rows show the positions for \(T=3\) and \(m_i=4\).
+\[
+  \begin{array}{c@{\qquad}rrrr}
+    \text{residue }1 & 1&4&7&10\\
+    \text{residue }2 & 2&5&8&11\\
+    \text{residue }0 & 3&6&9&12
+  \end{array}
+\]
+Here each row has five choices. In general the block alphabet has \((m_i+1)^T\) words. Its dimension capacity is \(\log(m_i+1)/(m_i\log p)\ge d_i\), independently of \(T\). Apply Lemma~\ref{lem:exact} to obtain \(S_i\). In any one residue class, every \(J\) consecutive entries contain at most \(J/m_i+2\) ones. Each complete block contributes at most one, and at most two end blocks can be incomplete.
+
+\paragraph{Keeping track of carries.}
+For digits \(u_{i,k}\) of a chosen \(x_i\), write \(F_i(t)=\sum_{h\ge1}u_{i,t+h}p^{-h}\) for the tail immediately after time \(t\). For \(i\le N\), the common zero runs give \(F_i(r+jT)\le p^{-H}\). For \(i>N\), apply the row bound at each offset \(h\) and sum the nonnegative terms to get
+\begin{equation}\label{eq:row}
+ \frac1J\sum_{j=0}^{J-1} F_i(r+jT)
+ =\sum_{h\ge1}p^{-h}\frac1J\sum_{j=0}^{J-1}u_{i,r+jT+h}
+ \le \frac{1/m_i+2/J}{p-1}.
+\end{equation}
+Fix \(n\ge N\) and let \(z\in[0,1)\) represent the circle sum of \(x_1,\ldots,x_n\). With \(\{v\}\) denoting fractional part, the digit prefixes are integers after scaling, so
+\[
+ \fr{p^t z}=\Big\{\sum_{i=1}^{n}F_i(t)\Big\}\le\sum_{i=1}^{n}F_i(t).
+\]
+This accounts for carries from every later digit. The identity also holds when an input point has two base-\(p\) expansions.
+
+\newpage
+\section{Counting the digits of the sum}
+By the last inequality and \eqref{eq:row},
+\begin{equation}\label{eq:budget}
+ \frac1J\sum_{j=0}^{J-1}\fr{p^{r+jT}z}
+ \le Np^{-H}+\frac1{p-1}\sum_{N<i\le n}\frac1{m_i}
+                +\frac{2(n-N)}{J(p-1)} .
+\end{equation}
+The first two terms total less than \(1/(16p)\). For each fixed \(n\) the right side is at most \(1/(4p)\) for all sufficiently large \(J\), uniformly over all input points. In the canonical expansion of \(z\) the digit at position \(t+1\) is \(\lfloor p\{p^t z\}\rfloor\). A nonzero digit therefore costs at least \(1/p\) in the sum on the left before division by \(J\). At least three quarters of the sampled digits are zero.
+
+Take \(J=4k\) and count prefixes of length \(4kT\). For one fixed \(r\), give the digit zero weight two and the other \(p-1\) digits weight one at each of the \(4k\) sampled positions. The sum of the weights of all sampled words is \((p+1)^{4k}\). Every permitted sampled word has at least \(3k\) zeros and hence weight at least \(2^{3k}\). The other \(4k(T-1)\) positions have at most \(p\) choices each. Allowing all \(T\) residues, the number of prefixes is at most
+\[
+    T p^{4k(T-1)}\frac{(p+1)^{4k}}{2^{3k}}
+       =T p^{4kT}\rho_p^{\,k},
+    \qquad
+    \rho_p=\frac{(1+1/p)^4}{8}\le\frac{81}{128}<1 .
+\]
+Each prefix gives an arc of length \(p^{-4kT}\). For every \(s>1+\log\rho_p/(4T\log p)\) the sum of their \(s\)-powers tends to zero, since \(p^{4T(1-s)}\rho_p<1\). Thus the choice
+\[
+        \eta=\frac{-\log\rho_p}{4T\log p}>0
+\]
+works for all \(n\ge N\). The threshold scale depends on \(n\). The same exponent works for every \(n\). Since every \(S_i\) contains zero, the partial sums increase by inclusion. This gives the same bound for \(n<N\) and proves convergence of their dimensions to a limit at most \(1-\eta\). This proves Theorem~\ref{thm:main}.
+
+\paragraph{Formal verification.}
+The accompanying Lean source proves Theorem~\ref{thm:main} for the circle \(\mathbb R/\mathbb Z\) with its usual addition and Hausdorff dimension. The two final declarations in \texttt{LmpQuestion.lean} check the uniform bound and the limit in Question~4. The formal proof selects exact dimensions by nested block alphabets. Lemma~\ref{lem:exact} gives a shorter construction for the written proof.
+
+\paragraph{Research contributions.}
+Jacob Branch directed the investigation. OpenAI Codex developed the mathematical argument and its Lean formalization.
+
+\begin{thebibliography}{1}
+\bibitem{lmp} E. Lindenstrauss, D. Meiri and Y. Peres, \emph{Entropy of convolutions on the circle}, Ann. of Math. (2) \textbf{149} (1999), 871--904. Corollary~1.2, \S10, Question~4 and Example~10.3.
+\href{https://doi.org/10.2307/121075}{doi:10.2307/121075}.
+\end{thebibliography}
+\end{document}

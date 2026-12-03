@@ -1,0 +1,91 @@
+2026-12-02T23:22:20.408998+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking MissingInterval
+'CantorSums.volume_zero_of_missing_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.bounded_frequencies_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.relative_error_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.volume_digitSum_of_resonances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.three_four_fract_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.volume_three_four_of_resonances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.three_four_endpoint_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.relative_control_mem_digitSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.denseGdelta_resonances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.denseGdelta_null_digitSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.denseGdelta_null_three_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorSums.denseGdelta_null_centralSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Digits
+'CantorTransfers.digit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorTransfers.digit_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorTransfers.sum_tails_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorTransfers.sum_fract_le_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LmpWords
+'CantorTransfers.LMP.digit_small' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.bad_count_le' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.actual_digit_bound' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.weighted_word_count' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.quarter_count' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.strict_ratio' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpDimension
+'CantorTransfers.LMP.finite_cover_dimension' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.same_rows_distance' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.uniform_digit_deficit' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpSums
+'CantorTransfers.LMP.digits_fract' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.zeros_of_few_nonzero' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.sum_dimension_deficit' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpAlphabet
+'CantorTransfers.LMP.first_alphabet_gap' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.alphabet_dimension' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpBlocks
+'CantorTransfers.LMP.word_injective' depends on axioms: [propext, Quot.sound]
+'CantorTransfers.LMP.word_tail_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorTransfers.LMP.ofDigits_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantorTransfers.LMP.atBlock_flatten' depends on axioms: [propext, Quot.sound]
+'CantorTransfers.LMP.flatten_blocks' depends on axioms: [propext, Quot.sound]
+Checking LmpShift
+'CantorTransfers.LMP.phase_compact' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.shift_phase' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.direct_image' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.phase_image_dimension' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpJoin
+'CantorTransfers.LMP.card_join' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.direct_double' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.phase_double' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.wordNat_missing' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpLevels
+'CantorTransfers.LMP.level_cards' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.levels_nesting' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.core_bounds' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.core_shift' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.level_top' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpExact
+'CantorTransfers.LMP.phase_dimension' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.bit_frequency' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.core_dimension' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.exists_invariant_dimension' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpHead
+'CantorTransfers.LMP.head_card' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.head_phase_tail' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.common_head_residue' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpRows
+'CantorTransfers.LMP.row_card' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.row_zero' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.row_misses' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.count_rows' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.row_column' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpParameters
+'CantorTransfers.LMP.rowPeriod_bounds' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.exists_sparse_periods' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.exists_head_periods' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpCircle
+'CantorTransfers.LMP.circle_dimension' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.circle_code_dimension' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.circle_code_invariant' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpFamily
+'CantorTransfers.LMP.exists_digit_family' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.residue_budget' depends on axioms: [propext, choice, Quot.sound]
+Checking LmpQuestion
+'CantorTransfers.LMP.lmp_uniform_sharpness' depends on axioms: [propext, choice, Quot.sound]
+'CantorTransfers.LMP.lmp_question_four' depends on axioms: [propext, choice, Quot.sound]
+Fresh proof replay passed.
+2026-12-02T23:29:41.794291+00:00

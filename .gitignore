@@ -1,0 +1,7 @@
+.lake/
+__pycache__/
+build-native-*/
+*.olean
+*.ilean
+*.aux
+/checked.log
