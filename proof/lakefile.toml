@@ -1,4 +1,4 @@
-name = "cantor_projections"
+name = "lmp_question_four"
 defaultTargets = ["LmpProof"]
 
 [[require]]

@@ -40,7 +40,8 @@ def main():
             imports.update(re.findall(r"^import (Mathlib(?:\.[\w.]+)?)$", source.read_text(encoding="utf-8"), re.M))
         subprocess.run(["lake", "exe", "cache", "get", *sorted(imports)], cwd=project, check=True)
 
-    print("Checking 17 Lean sources in a fresh output directory.", flush=True)
+    sources = {source.stem for source in PROOF.glob("*.lean")}
+    print(f"Checking {len(sources)} Lean sources in a fresh output directory.", flush=True)
     command = ["lake", "env", sys.executable, "-X", "utf8", str(PROOF / "replay-lean.py"),
                "--suite", "lmp-full"]
     run = subprocess.run(command, cwd=project, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -52,7 +53,7 @@ def main():
         raise SystemExit(run.returncode)
     reports = dict(re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]", run.stdout, re.M))
     modules = re.findall(r"^Checking (\w+)$", run.stdout, re.M)
-    if len(modules) != 17 or len(set(modules)) != 17 or not REQUIRED <= reports.keys():
+    if len(modules) != len(sources) or set(modules) != sources or not REQUIRED <= reports.keys():
         raise SystemExit("The replay did not cover the required modules and declarations.")
     if "Fresh proof replay passed." not in run.stdout:
         raise SystemExit("Missing completion message.")

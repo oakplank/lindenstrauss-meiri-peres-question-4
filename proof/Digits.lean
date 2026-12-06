@@ -66,6 +66,12 @@ theorem sum_tails_le {p : ℕ} (hp : 1 < p) (u : ℕ → Fin p)
       have := sub_pos.mpr hpR
       field
 
+/-- A single digit tail with digits at most `d` is at most `d / (p - 1)`. -/
+theorem ofDigits_le_of_digit_bound {p d : ℕ} (hp : 1 < p) (u : ℕ → Fin p)
+    (hd : ∀ i, (u i).val ≤ d) : Real.ofDigits u ≤ (d : ℝ) / (p - 1 : ℝ) := by
+  have hd' (i : ℕ) : ((u i).val : ℝ) ≤ d := by exact_mod_cast hd i
+  simpa [tail] using sum_tails_le hp u 0 1 1 d (by simpa using hd')
+
 /-- Any carries in the *actual* sum can only reduce its fractional part relative
     to the sum of all nonnegative fractional tails. -/
 theorem sum_fract_le_tails {ι : Type*} {p : ℕ} (hp : 1 < p) (I : Finset ι)
@@ -92,6 +98,7 @@ theorem sum_fract_le_tails {ι : Type*} {p : ℕ} (hp : 1 < p) (I : Finset ι)
 #print axioms digit_step
 #print axioms digit_split
 #print axioms sum_tails_le
+#print axioms ofDigits_le_of_digit_bound
 #print axioms sum_fract_le_tails
 
 end CantorTransfers

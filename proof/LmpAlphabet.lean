@@ -1,8 +1,6 @@
 import LmpDimension
-import MissingInterval
 
-/-! Exact dimensions of base-q block alphabets inside a proper digit hull.
-    This file uses the previously checked digit hull bound from the 4.10 proof. -/
+/-! Exact dimensions of base-q block alphabets inside a proper digit hull. -/
 
 open Set Filter MeasureTheory
 open scoped BigOperators ENNReal NNReal Topology
@@ -26,11 +24,9 @@ theorem first_alphabet_gap {b q : ℕ} (hq : 1 < q) (e : Fin b ↪ Fin q)
   have hqm : 0 < (q:ℝ)-1 := by linarith
   have hu' (w : ℕ → Fin b) :
       0 ≤ T (fun i => e (w i)) ∧ T (fun i => e (w i)) ≤ 1-((q:ℝ)-1)⁻¹ := by
-    obtain ⟨hl,hr⟩ := CantorSums.digitSet_bounds (p:=q) (d:=q-2) hq
-      (show T (fun i => e (w i)) ∈ CantorSums.digitSet q (q-2) from
-        ⟨_,fun i => hmax (w (i+(n+1))),rfl⟩)
-    refine ⟨hl,hr.trans_eq ?_⟩
-    unfold CantorSums.hullLength
+    have upper := ofDigits_le_of_digit_bound hq (fun i => e (w (i+(n+1))))
+      (fun i => hmax (w (i+(n+1))))
+    refine ⟨Real.ofDigits_nonneg _,upper.trans_eq ?_⟩
     rw [Nat.cast_sub (by omega : 2 ≤ q), Nat.cast_ofNat]
     field
   have hsum : ∑ i ∈ Finset.range n, Real.ofDigitsTerm U i =

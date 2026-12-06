@@ -10,7 +10,11 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
-SUITES = {'lmp-full': ['MissingInterval', 'Digits', 'LmpWords', 'LmpDimension', 'LmpSums', 'LmpAlphabet', 'LmpBlocks', 'LmpShift', 'LmpJoin', 'LmpLevels', 'LmpExact', 'LmpHead', 'LmpRows', 'LmpParameters', 'LmpCircle', 'LmpFamily', 'LmpQuestion']}
+SUITES = {'lmp-full': [
+    'Digits', 'LmpWords', 'LmpDimension', 'LmpSums', 'LmpAlphabet', 'LmpBlocks',
+    'LmpShift', 'LmpJoin', 'LmpLevels', 'LmpExact', 'LmpHead', 'LmpRows',
+    'LmpParameters', 'LmpCircle', 'LmpFamily', 'LmpQuestion',
+]}
 
 def build(modules, output):
     env = os.environ.copy()
@@ -31,6 +35,16 @@ def build(modules, output):
                        {"propext", "choice", "Classical.choice", "Quot.sound"}
                        for line in run.stdout.splitlines() if "depends on axioms: [" in line)):
             raise SystemExit(run.returncode or 1)
+
+    if modules == SUITES["lmp-full"]:
+        print("Replaying the compiled LmpQuestion module with leanchecker.", flush=True)
+        replay = subprocess.run(
+            ["leanchecker", "-v", "LmpQuestion"], env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, encoding="utf-8", errors="replace",
+        )
+        print(replay.stdout, end="", flush=True)
+        replay.check_returncode()
 
 
 if __name__ == "__main__":

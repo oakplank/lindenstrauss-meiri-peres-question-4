@@ -23,8 +23,6 @@ Convergence makes the tail small, but the first few prescribed dimensions can be
 | Exact dimensions inside the permitted block alphabets. The written proof gives an elementary choice of active blocks using differences of floors. Lean uses nested block alphabets for the construction it needs. | [LmpExact.lean](proof/LmpExact.lean) |
 | A common residue class, sparse digits on each row, and the count for the actual sum. | [LmpHead.lean](proof/LmpHead.lean) · [LmpRows.lean](proof/LmpRows.lean) · [LmpWords.lean](proof/LmpWords.lean) |
 
-The file [MissingInterval.lean](proof/MissingInterval.lean) is shared with the [Hochman 4.10 formalization](https://github.com/oakplank/zero-length-cantor-projections).
-
 ## Reproduce the proof
 
 Install Python 3.11 or newer, Git, and [elan](https://github.com/leanprover/elan). Clone or download this repository. From its top-level directory, run
@@ -33,7 +31,7 @@ Install Python 3.11 or newer, Git, and [elan](https://github.com/leanprover/elan
 python check.py
 ```
 
-On Windows, `py -3 check.py` also works. The first run uses the internet to obtain pinned dependencies. It checks the hashes of the included proof files and compiles the 17 Lean modules in a fresh temporary output directory. It requires both final declarations and checks their axiom reports. The expected final message is `Question 4 verified from source. 70 distinct axiom reports.` The clean rebuild of these 17 sources on 2 December 2026 finished at 23:29 UTC. [Verification transcript](verification.log)
+On Windows, `py -3 check.py` also works. The first run downloads the pinned dependencies. The script checks the proof file hashes, compiles all 16 Question 4 modules in a fresh temporary directory, and checks the axioms of both final theorems. It then runs `leanchecker` on the compiled final module. [Verification transcript](verification.log)
 
 The toolchain is Lean 4.33.1. The mathlib revision is `0df444a360eaa60ab8c11dca51a86af692955474`. The output directory for proof objects is fresh even when the mathlib cache is reused. To reuse an existing Lake project with identical dependency locks, run `python check.py --mathlib-project PATH`. [Dependency lock](proof/lake-manifest.json) · [Proof file hashes](proof/SHA256SUMS)
 
